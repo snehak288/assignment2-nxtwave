@@ -1,0 +1,38 @@
+Slot:	605d:00:00.0
+Class:	3D controller [0302]
+Vendor:	Microsoft Corporation [1414]
+Device:	Basic Render Driver [008e]
+PhySlot:	3255288625
+ProgIf:	00
+NUMANode:	0
+
+Slot:	7779:00:00.0
+Class:	System peripheral [0880]
+Vendor:	Red Hat, Inc. [1af4]
+Device:	Virtio 1.0 file system [105a]
+SVendor:	Microsoft Corporation [1414]
+SDevice:	Device [2000]
+PhySlot:	4067096765
+Rev:	01
+ProgIf:	00
+NUMANode:	0
+
+Slot:	b400:00:00.0
+Class:	3D controller [0302]
+Vendor:	Microsoft Corporation [1414]
+Device:	Basic Render Driver [008e]
+PhySlot:	3751204430
+ProgIf:	00
+NUMANode:	0
+
+Slot:	f2a6:00:00.0
+Class:	SCSI storage controller [0100]
+Vendor:	Red Hat, Inc. [1af4]
+Device:	Virtio 1.0 console [1043]
+SVendor:	Red Hat, Inc. [1af4]
+SDevice:	Device [0040]
+PhySlot:	3839378146
+Rev:	01
+ProgIf:	00
+NUMANode:	0
+

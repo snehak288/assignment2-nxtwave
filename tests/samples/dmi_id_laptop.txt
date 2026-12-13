@@ -1,0 +1,11 @@
+id sys_vendor Acer
+id product_name Aspire A715-72G
+id product_version V1.10
+id product_family Aspire 7
+id board_vendor CFL
+id board_name Charmander_CFS
+id board_version V1.10
+id bios_vendor Insyde Corp.
+id bios_version V1.10
+id bios_date 05/14/2019
+id chassis_type 10

@@ -1,0 +1,59 @@
+# dmidecode 2.12
+SMBIOS 2.7 present.
+
+Handle 0x0007, DMI type 16, 23 bytes
+Physical Memory Array
+	Location: System Board Or Motherboard
+	Use: System Memory
+	Error Correction Type: None
+	Maximum Capacity: 16 GB
+	Error Information Handle: Not Provided
+	Number Of Devices: 4
+
+Handle 0x0008, DMI type 17, 34 bytes
+Memory Device
+	Array Handle: 0x0007
+	Size: 4096 MB
+	Form Factor: DIMM
+	Locator: DIMM1
+	Bank Locator: BANK 0
+	Type: DDR3
+	Speed: 1600 MHz
+	Manufacturer: Kingston
+	Serial Number: ABCDEF01
+	Part Number: KHX1600C10D3/4G
+	Configured Clock Speed: 1333 MHz
+
+Handle 0x0009, DMI type 17, 34 bytes
+Memory Device
+	Array Handle: 0x0007
+	Size: No Module Installed
+	Form Factor: DIMM
+	Locator: DIMM2
+	Bank Locator: BANK 1
+	Type: Unknown
+	Speed: Unknown
+
+Handle 0x000A, DMI type 17, 34 bytes
+Memory Device
+	Array Handle: 0x0007
+	Size: 4096 MB
+	Form Factor: DIMM
+	Locator: DIMM3
+	Bank Locator: BANK 2
+	Type: DDR3
+	Speed: 1600 MHz
+	Manufacturer: Kingston
+	Serial Number: ABCDEF02
+	Part Number: KHX1600C10D3/4G
+	Configured Clock Speed: 1333 MHz
+
+Handle 0x000B, DMI type 17, 34 bytes
+Memory Device
+	Array Handle: 0x0007
+	Size: No Module Installed
+	Form Factor: DIMM
+	Locator: DIMM4
+	Bank Locator: BANK 3
+	Type: Unknown
+	Speed: Unknown

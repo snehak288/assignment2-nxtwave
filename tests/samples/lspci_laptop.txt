@@ -1,0 +1,35 @@
+Slot:	00:00.0
+Class:	Host bridge [0600]
+Vendor:	Intel Corporation [8086]
+Device:	8th Gen Core 4-core Processor Host Bridge/DRAM Registers [Coffee Lake H] [3ec4]
+SVendor:	Acer Incorporated [ALI] [1025]
+SDevice:	Device [1264]
+Rev:	07
+
+Slot:	00:02.0
+Class:	VGA compatible controller [0300]
+Vendor:	Intel Corporation [8086]
+Device:	CoffeeLake-H GT2 [UHD Graphics 630] [3e9b]
+SVendor:	Acer Incorporated [ALI] [1025]
+SDevice:	Device [1264]
+Rev:	02
+
+Slot:	01:00.0
+Class:	3D controller [0302]
+Vendor:	NVIDIA Corporation [10de]
+Device:	GP107M [GeForce GTX 1050 Mobile] [1c8d]
+SVendor:	Acer Incorporated [ALI] [1025]
+SDevice:	Device [1264]
+Rev:	a1
+
+Slot:	07:00.0
+Class:	Network controller [0280]
+Vendor:	Intel Corporation [8086]
+Device:	Wireless-AC 9560 [Jefferson Peak] [9df0]
+Rev:	10
+
+Slot:	00:1f.3
+Class:	Audio device [0403]
+Vendor:	Intel Corporation [8086]
+Device:	Cannon Lake PCH cAVS [a348]
+Rev:	10

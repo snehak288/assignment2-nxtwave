@@ -1,0 +1,4 @@
+ollama
+typer
+pydantic
+pytest

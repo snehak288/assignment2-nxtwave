@@ -1,0 +1,15 @@
+{
+   "blockdevices": [
+      {"name": "nvme0n1", "size": "512110190592", "type": "disk", "mountpoint": null, "model": "Samsung SSD 970 EVO Plus 500GB", "rota": "0", "tran": "nvme",
+         "children": [
+            {"name": "nvme0n1p1", "size": "536870912", "type": "part", "mountpoint": "/boot/efi", "model": null, "rota": "0", "tran": "nvme"},
+            {"name": "nvme0n1p2", "size": "511571296256", "type": "part", "mountpoint": "/", "model": null, "rota": "0", "tran": "nvme"}
+         ]
+      },
+      {"name": "sda", "size": "1000204886016", "type": "disk", "mountpoint": null, "model": "ST1000LM035-1RK1", "rota": "1", "tran": "sata",
+         "children": [
+            {"name": "sda1", "size": "1000203837440", "type": "part", "mountpoint": "/data", "model": null, "rota": "1", "tran": "sata"}
+         ]
+      }
+   ]
+}

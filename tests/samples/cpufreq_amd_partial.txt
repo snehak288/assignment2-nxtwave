@@ -1,0 +1,4 @@
+policy0 cpuinfo_max_freq 4463000
+policy0 cpuinfo_min_freq 1400000
+policy1 cpuinfo_max_freq 4463000
+policy1 cpuinfo_min_freq 1400000

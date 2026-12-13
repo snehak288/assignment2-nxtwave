@@ -1,0 +1,2 @@
+NVIDIA GeForce RTX 3060 Laptop GPU, 6144, 512, 550.54.14, 61, 23
+Tesla T4, 15360, 0, 550.54.14, [N/A], [Not Supported]

@@ -1,0 +1,12 @@
+policy0 cpuinfo_max_freq 4700000
+policy0 cpuinfo_min_freq 400000
+policy0 base_frequency 2100000
+policy0 scaling_cur_freq 1200000
+policy1 cpuinfo_max_freq 4700000
+policy1 cpuinfo_min_freq 400000
+policy1 base_frequency 2100000
+policy1 scaling_cur_freq 2000000
+policy8 cpuinfo_max_freq 3500000
+policy8 cpuinfo_min_freq 400000
+policy8 base_frequency 1600000
+policy8 scaling_cur_freq 900000
