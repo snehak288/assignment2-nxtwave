@@ -21,19 +21,55 @@ I cannot determine that from the available data. RAM slot and maximum-RAM detail
 
 ## Requirements
 
-- Linux, or Windows with WSL2 (Ubuntu). See `setup.md`.
+- Linux, or Windows 10/11 with WSL2 (Ubuntu)
 - Python 3.11+
-- [Ollama](https://ollama.com) with the model `llama3.2:3b` (`ollama pull llama3.2:3b`)
-- The usual Linux tools: `lscpu`, `lsblk` and `free` are normally already installed. Optional: `sudo apt install -y pciutils dmidecode` for GPU and RAM-slot questions.
+- [Ollama](https://ollama.com) with the model `llama3.2:3b` (about 2 GB)
+- About 8 GB of RAM. No graphics card is needed: the model runs on the CPU.
 
-## Install
+## Setup
 
-In Ubuntu (WSL) or Linux, from the project folder:
+### On Linux
 
 ```bash
+# 1. Ollama and the model
+curl -fsSL https://ollama.com/install.sh | sh
+ollama pull llama3.2:3b
+
+# 2. Python and the hardware tools (lscpu, lsblk and free are usually already there)
+sudo apt update
+sudo apt install -y python3-pip python3-venv pciutils dmidecode
+
+# 3. The project
+git clone https://github.com/snehak288/assignment2-nxtwave.git
+cd assignment2-nxtwave
 python3 -m venv ~/hwassist-venv
 ~/hwassist-venv/bin/pip install -r requirements.txt
 ```
+
+### On Windows (WSL2)
+
+The Linux commands run inside Ubuntu (WSL), and Ollama runs on Windows.
+
+1. **Install WSL2 with Ubuntu.** In PowerShell *as Administrator*, run `wsl --install -d Ubuntu`, restart the PC, then open Ubuntu and create a user. Check with `wsl -l -v`: the VERSION column must say `2`. If it says `1`, run `wsl --set-version Ubuntu 2`.
+2. **Optional: limit WSL's memory** so Windows and the model have room. Create `C:\Users\<you>\.wslconfig` containing these two lines, then run `wsl --shutdown`:
+   ```
+   [wsl2]
+   memory=3GB
+   ```
+3. **Install Ollama on Windows** from [ollama.com/download](https://ollama.com/download), then in PowerShell run `ollama pull llama3.2:3b`.
+4. **Let Ubuntu reach Ollama.** By default Ollama only listens to Windows itself. Add a Windows *user* environment variable `OLLAMA_HOST` with the value `0.0.0.0:11434` (Start → "Edit environment variables for your account"), then quit Ollama from the system tray and start it again. If the Windows Firewall asks, allow **Private** networks only. (On Windows 11 with WSL "mirrored networking", this step isn't needed.)
+5. **In Ubuntu**, install Python and the hardware tools, and set up the project:
+   ```bash
+   sudo apt update
+   sudo apt install -y python3-pip python3-venv pciutils dmidecode
+   git clone https://github.com/snehak288/assignment2-nxtwave.git
+   cd assignment2-nxtwave
+   python3 -m venv ~/hwassist-venv
+   ~/hwassist-venv/bin/pip install -r requirements.txt
+   ```
+6. **Check the connection.** In Ubuntu, `~/hwassist-venv/bin/python hello_ollama.py` should print a short greeting from the model.
+
+The assistant finds Ollama by itself: `localhost` on Linux, and the Windows host address (from `ip route`) inside WSL. To point it somewhere else, set `OLLAMA_URL`.
 
 ## Run
 
@@ -61,10 +97,26 @@ Settings (environment variables):
 | RAM and swap | `get_memory_summary`, `read_meminfo` | `free -b`, `/proc/meminfo` | no |
 | NVIDIA GPU | `get_gpu_info` | `nvidia-smi` | no |
 | Chips on the PCI bus (any GPU) | `get_pci_devices` | `lspci` | no |
-| RAM slots, sticks, max RAM | `get_memory_slots` | `dmidecode -t memory` | **yes**, via one sudoers rule (see `reference.md`, Phase 7) |
+| RAM slots, sticks, max RAM | `get_memory_slots` | `dmidecode -t memory` | **yes**, via one sudoers rule (see [RAM-slot questions](#optional-ram-slot-questions-real-linux-only)) |
 | Computer model, BIOS | `read_dmi_id` | `/sys/class/dmi/id/` | no |
 
 At startup it checks which tools actually work on this machine and offers **only those** to the AI. In WSL, CPU speeds, RAM slots and BIOS data are not available, and the assistant says so.
+
+### Optional: RAM-slot questions (real Linux only)
+
+RAM-slot data needs root (admin) rights. The assistant never runs as root. Instead, you can allow **one exact command** to run as root without a password:
+
+1. `sudo apt install -y dmidecode`
+2. `sudo visudo -f /etc/sudoers.d/hwassist` and type this one line, with `YOURNAME` replaced by the output of `whoami`:
+   ```
+   YOURNAME ALL=(root) NOPASSWD: /usr/sbin/dmidecode -t memory
+   ```
+   This allows only `dmidecode -t memory`. `dmidecode` with any other arguments still asks for a password. Always use `visudo`: it checks the file before saving, and a broken sudoers file can lock you out of `sudo`.
+3. Check it: `sudo -n -l /usr/sbin/dmidecode -t memory` should print the command, not "a password is required".
+4. Restart the assistant. `/tools` should now list `get_memory_slots`.
+5. To undo: `sudo rm /etc/sudoers.d/hwassist`
+
+The assistant runs it as `sudo -n`, which never prompts for a password. In WSL and most virtual machines this can't work: there are no DMI/SMBIOS tables to read, even as root, and the assistant tells you so.
 
 ## Safety design
 
@@ -103,9 +155,21 @@ hwassist/
   memory.py     per-chat cache and conversation history
   cli.py        terminal chat (Typer)
 tests/          automated tests + saved sample outputs
-reference.md    beginner notes for every build phase
-setup.md        installing WSL2 and Ollama
+hello_ollama.py quick check that Python can reach the model
 ```
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| "Could not reach the AI model" / connection refused | Ollama isn't running, or (WSL) it only listens to Windows. Check `ollama list`, set `OLLAMA_HOST=0.0.0.0:11434` on Windows, and restart Ollama. |
+| HTTP 500 "out of memory" | Close other apps. The assistant already runs the model on the CPU only (`num_gpu=0`), because small graphics cards run out of video memory. |
+| The first answer is very slow | The model is loading into RAM. Later answers are faster. |
+| `ModuleNotFoundError: hwassist` or `tests` | Run commands from the project folder, using `python -m ...`. |
+| `No module named pytest` | `~/hwassist-venv/bin/pip install -r requirements.txt` |
+| A tool shows as "not offered" in `/tools` | The reason is printed next to it, such as a program not being installed (`sudo apt install -y pciutils dmidecode`) or a WSL limit. |
+| "Too many tool calls" or "too many tool steps" | The model got confused. Ask again more simply, or type `/forget`. |
+| `get_gpu_info` not offered | No NVIDIA driver. `get_pci_devices` (lspci) still names Intel or AMD graphics. |
 
 ## Known limits
 

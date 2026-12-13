@@ -115,7 +115,7 @@ def check_available(spec: ToolSpec) -> str | None:
         if spec.sudo and not executor.sudo_allowed(spec):
             command = " ".join((executor.find_binary(spec) or spec.argv[0], *spec.argv[1:]))
             return (f"Needs admin rights: no sudoers rule allows '{command}' without a "
-                    "password (see reference.md, Phase 7).")
+                    "password (see README.md, 'RAM-slot questions').")
         return None
     return "Tool has nothing to run."
 

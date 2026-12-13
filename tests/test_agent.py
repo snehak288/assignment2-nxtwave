@@ -1,6 +1,6 @@
 """Tests for the LLM loop (hwassist/agent.py), using a scripted fake model.
 
-The real model is tried separately (see reference.md, Phase 5); these tests
+The real model is tried separately (by hand, with Ollama running); these tests
 check the loop's logic and safety without needing Ollama.
 """
 

@@ -97,7 +97,7 @@ def chat_loop(agent: Agent, memory: SessionMemory,
             reply = agent.ask(line)
         except MODEL_ERRORS as e:
             typer.secho(f"Could not reach the AI model: {e}\n"
-                        "Is Ollama running? (see reference.md, Phase 5 'Common errors')",
+                        "Is Ollama running? (see README.md, 'Troubleshooting')",
                         fg=typer.colors.RED)
             continue
         print_reply(reply, time.monotonic() - start, show_tools)
