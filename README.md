@@ -140,7 +140,7 @@ The assistant runs it as `sudo -n`, which never prompts for a password. In WSL a
 
 - `tests/test_safety.py`: injection and abuse. Evil tool names, poisoned arguments, prompt injection from the user and hidden in hardware data, tool-call floods, oversized questions, a fake program on `PATH`, environment leaks, and a scan of the source for shells, `eval` and friends.
 - `tests/test_missing_tools.py`: nothing installed, a program removed mid-chat, hangs, crashes and nonsense output.
-- The other files test each part: executor, parsers, tools, agent, memory, CLI, Phase 7 tools.
+- The other files test each part: executor, parsers, tools, agent, memory, CLI, and the GPU, PCI, RAM-slot and BIOS tools.
 
 Run them inside Linux/WSL. On Windows, the live tests are skipped.
 
